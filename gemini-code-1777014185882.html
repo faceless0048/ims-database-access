@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <title>IMS SERVER BYPASS - TERMINAL</title>
+    <style>
+        /* Matrix Background Styling */
+        body {
+            background-color: black;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Search Box Styling */
+        .container {
+            background: rgba(0, 20, 0, 0.9);
+            padding: 40px;
+            border: 2px solid #0f0;
+            box-shadow: 0 0 20px #0f0;
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            background: black;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 15px;
+            width: 80%;
+            font-size: 18px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            background: #0f0;
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #008000;
+            color: white;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        /* Loading Log Styling */
+        #log {
+            margin-top: 30px;
+            font-size: 14px;
+            text-align: left;
+            height: 120px;
+            overflow-y: hidden;
+            border-top: 1px solid #0f0;
+            padding-top: 10px;
+            color: #0c0;
+        }
+
+        .error { color: #f00; font-weight: bold; }
+        .success { color: #fff; text-shadow: 0 0 5px #0f0; }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <h1>IMS DATA EXTRACTOR v4.0</h1>
+        <p>SYSTEM STATUS: <span style="color: white;">CONNECTED</span></p>
+        
+        <input type="text" id="targetName" placeholder="Enter Target ID or Name...">
+        <br>
+        <button onclick="startBypass()">Start Bypass</button>
+
+        <div id="log">
+            > SYSTEM READY...<br>
+            > WAITING FOR INPUT...
+        </div>
+    </div>
+
+    <script>
+        // --- Matrix Animation Code ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$@#%&*";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array.from({ length: columns }).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+
+        // --- Fake Hacking Logic ---
+        function startBypass() {
+            const name = document.getElementById('targetName').value;
+            const log = document.getElementById('log');
+            
+            if (name.trim() === "") {
+                alert("Please enter a target!");
+                return;
+            }
+
+            log.innerHTML = "> INITIALIZING EXPLOIT...<br>";
+            
+            const steps = [
+                { time: 1000, msg: `> TARGET ACQUIRED: ${name.toUpperCase()}` },
+                { time: 2000, msg: "> BYPASSING IMS FIREWALL..." },
+                { time: 3500, msg: "> INJECTING SQL PACKETS [OK]" },
+                { time: 5000, msg: "> EXTRACTING DATABASE TABLES..." },
+                { time: 6500, msg: "<span class='success'>> ACCESS GRANTED! DECRYPTING DATA...</span>" },
+                { time: 8500, msg: "<span class='error'>> FATAL ERROR: 0x8892 - ENCRYPTION KEY REQUIRED.</span>" },
+                { time: 9500, msg: "<span class='error'>> SYSTEM LOCKDOWN INITIATED. DISCONNECTING...</span>" }
+            ];
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    log.innerHTML += step.msg + "<br>";
+                    log.scrollTop = log.scrollHeight;
+                }, step.time);
+            });
+        }
+    </script>
+</body>
+</html>
